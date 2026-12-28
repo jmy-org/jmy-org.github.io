@@ -1,6 +1,6 @@
-# JMY — 서로의 웹으로
+# JMY Member Directory
 
-A small Korean webring linking JMY members' personal websites and profiles.
+An English-first directory linking JMY members' personal websites and profiles.
 Production address: <https://jmy-org.github.io/>.
 
 ## Run and check
@@ -21,11 +21,13 @@ desktop rendering and keyboard navigation after changing the directory.
 
 1. Edit `index.html` and add an `article.member` inside `.members`, following an
    existing entry. Give the heading a unique ID and reference it with
-   `aria-labelledby`. Keep the visible name, field, short Korean introduction,
-   destination label and host together.
+   `aria-labelledby`. Put the public name first, followed by the field and one
+   or two concrete English sentences about the member's work. Show the domain
+   once as the visit link, with a member-specific accessible name. Tag any
+   secondary name in another language with the appropriate `lang` attribute.
 2. Use only the name and work published on the supplied public website. Keep
    descriptions short and specific. If the profile is inaccessible, use the
-   supplied public identifier and a neutral destination label. Do not infer
+   supplied public identifier and profile link without a filler biography. Do not infer
    names, employers or private organization details.
 3. Add an original field illustration to `assets/` and use an empty `alt` when
    nearby text already conveys its meaning. Do not use an invented portrait.
@@ -46,7 +48,7 @@ desktop rendering and keyboard navigation after changing the directory.
 Add this ordinary HTML link wherever your personal links live:
 
 ```html
-<a href="https://jmy-org.github.io/">JMY 멤버들의 홈페이지</a>
+<a href="https://jmy-org.github.io/">JMY Member Directory</a>
 ```
 
 A text link is enough. Reciprocal links are maintained on each member's own
@@ -57,7 +59,7 @@ The directory stores no visitor data. The member destination receives the
 
 ## Design and sharing
 
-See [DESIGN.md](DESIGN.md) for the chosen palette, Korean typography, layout,
+See [DESIGN.md](DESIGN.md) for the chosen palette, typography, editorial layout,
 illustration concept and public content sources. `assets/share.svg` is the
 editable source for the 1200 × 630 production `assets/share.png`; regenerate the
 PNG when changing the social artwork. The PNG is a site asset, not a validation

@@ -13,6 +13,7 @@ EXPECTED_MEMBERS = {
     "hankyeol": "https://keenranger.github.io/",
     "kimmj8409": "https://www.linkedin.com/in/kimmj8409",
     "jihun": "https://jihunahn.com/",
+    "donghyun": "https://donghyunlee.me/",
 }
 
 
@@ -31,7 +32,7 @@ def check():
     elements = document.elements
     ids = [attrs["id"] for _, attrs in elements if "id" in attrs]
     assert len(ids) == len(set(ids)), "Duplicate IDs"
-    assert any(tag == "html" and attrs.get("lang") == "ko" for tag, attrs in elements)
+    assert any(tag == "html" and attrs.get("lang") == "en" for tag, attrs in elements)
     assert sum(tag == "h1" for tag, _ in elements) == 1, "One page heading is required"
     assert not any(tag == "script" for tag, _ in elements), "The directory needs no scripts"
     members = {}
@@ -57,6 +58,7 @@ def check():
             if "data-member" in attrs:
                 key = attrs["data-member"]
                 assert tag == "a", "Member navigation must be a native link"
+                assert attrs.get("aria-label"), "Domain links need member-specific accessible names"
                 assert key not in members, f"Duplicate member: {key}"
                 assert parse_qs(url.query).get("utm_source") == ["jmy-org"]
                 assert not any(k.startswith("utm_") and k != "utm_source" for k in parse_qs(url.query))
@@ -69,6 +71,8 @@ def check():
         assert metadata.get(key), f"Missing metadata: {key}"
     canonical = [attrs["href"] for tag, attrs in elements if tag == "link" and attrs.get("rel") == "canonical"]
     assert canonical == [CANONICAL] and metadata["og:url"] == CANONICAL
+    assert metadata["og:locale"] == "en_US"
+    assert metadata["og:title"] == metadata["twitter:title"] == "JMY Member Directory"
     assert metadata["og:image"] == metadata["twitter:image"] == CANONICAL + "assets/share.png"
     for svg in (ROOT / "assets").glob("*.svg"):
         ET.parse(svg)
@@ -79,7 +83,7 @@ def check():
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">II", png[16:24]) == (1200, 630), "Sharing image must be 1200x630"
     assert (ROOT / ".nojekyll").exists()
-    print("PASS: four native member links, UTM scope, labels, assets, metadata and sitemap")
+    print("PASS: five native member links, UTM scope, labels, assets, metadata and sitemap")
 
 
 if __name__ == "__main__":
