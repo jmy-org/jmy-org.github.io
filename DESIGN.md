@@ -1,115 +1,133 @@
-# JMY design direction
+# JMY — The Index
 
-## Purpose and content
+## Purpose
 
-An English-first directory helps visitors discover members through their
-public work and follow ordinary links to their own sites. The heading is
-"JMY Member Directory". The first viewport contains real members rather than a
-full-screen introduction. JMY is the directory name; no private organizational
-background or existing reciprocal links are implied.
+Make it easy to find a person by name, research interest or practical work, then
+visit their public website. The visual reference is a carefully typeset Korean
+graduate seminar reader: an editorial index, generous margins and precise rules.
+This is a design reference, not a claim about members' degrees or institutions.
+English is primary. Retain the supplied Korean name with `lang="ko"`.
 
-Each entry starts with the public name, then the field, one or two concrete
-sentences about actual work, and the destination domain shown once as a link.
-The supplied LinkedIn identifier has no invented biography or filler sentence.
-Navigation, contribution guidance, metadata, image alternatives and sharing
-artwork use English. The published Korean secondary name retains `lang="ko"`.
-Repeated slogans, invitation copy and duplicate destination labels are removed.
+## Composition
 
-## Selected system: connected margins
+Use a centered 1120px canvas at 1440px, with a quiet 64px header. Below it, a
+12-column composition places JMY, a short introduction, the five-member count
+and contribution link in the left four columns. The right eight columns hold
+the directory. A large full-screen hero would delay the people visitors came
+to find; introductory copy stays short.
 
-An editorial index with a large blue chain drawn between the introduction and
-the member list. The chain is the single expressive gesture: independent loops
-remain distinct while sharing a connection. Member illustrations describe
-logistics networks, device signals, a public profile, polymer structures and
-scientific hypothesis verification. They
-are original SVG line drawings, not portraits or claims about unverified work.
+Each member is a horizontal register entry separated by a 1px rule. A small
+01–05 index marks the supplied order, without implying rank. The serif name is
+a native link to that member's permanent fragment. Research areas, the original
+factual biography and one underlined destination follow. The handle-only
+LinkedIn entry has its supplied label and destination, with no invented text.
+No cards, illustrations, gradients, portraits, filters or animation.
 
-- Paper: `#f5f7fc`, a cool reading surface.
-- Ink: `#18243c`, for long-form contrast.
-- Link blue: `#2349cf`, for navigation and the chain.
-- Mist: `#e4eafb`, for the logistics drawing.
-- Sea glass: `#dceee9`, for the device drawing.
-- Lilac: `#eee5f5`, for the profile drawing.
-- Sand: `#f2e8d8`, for the polymer drawing.
-- Ice: `#deedf4`, for the scientific workflow drawing.
-- Muted ink: `#536079`, for secondary copy.
+At 767px and below, use a single column and a compact introduction, 20px side
+margins and 24px entry padding. At 320px, use 16px margins. At 360×640, the first
+member must be completely visible; at 1440×900, at least three entries must be
+complete. Do not achieve this by truncating biographies or shrinking body text.
 
-Type uses the operating system's sans-serif, with Apple SD Gothic Neo and
-Malgun Gothic as Korean fallbacks. There is no remote font request. The title
-uses 32–46px with -0.04em tracking; member names use 27px on desktop, 24px at
-1050px and below, and 23px at 420px and below. The page body is 16px; biographies
-are 15px, or 14px at 420px and below, with 1.75 line height. Fields use 12px,
-or 11px on narrow mobile. Visit links use 14px, or 13px on narrow mobile, with
-a minimum 44px height. Names retain their published spelling. English text wraps
-at normal word boundaries, with overflow protection for long destination URLs.
+## Typography and color
 
-The page is left-aligned, within 1240px, with 48px desktop outer space. Two
-equal columns present five members without implying rank or chronology. The
-fifth entry occupies the left column of the final row at the same width as
-every other entry; there is no placeholder or oversized featured member. At
-760px and below the directory becomes a single column, with a compact drawing
-beside each introduction. At 420px and below the illustration column narrows
-further; there is no horizontal carousel.
-Illustrations scale to 100% of the available column, capped at 130px, including
-the 78px narrow-mobile column. Their intrinsic SVG aspect ratios are preserved;
-no image is intentionally oversized or cropped to fit the column.
+Use local fonts only: Georgia for English serif headings and names, with
+`AppleMyungjo`, `Batang` and serif as Korean fallbacks; the operating system
+sans-serif with `Apple SD Gothic Neo` and `Malgun Gothic` for body/UI; and
+`ui-monospace`, `SFMono-Regular`, `Consolas`, monospace for indices and domains.
+Source Serif 4 and IBM Plex informed the serif/sans/mono hierarchy, but requiring
+new remote fonts would add a service dependency to a small static directory.
 
-```text
-JMY                                     Members / Contribute
-JMY Member Directory                    Connected rings
-Personal websites and profiles of JMY members.
-Network drawing + public name           Device drawing + public name
-Field / concrete work / domain link     Field / concrete work / domain link
-Profile drawing + supplied identifier   Polymer drawing + public name
-LinkedIn / profile link                 Field / concrete work / domain link
-Scientific workflow + public name
-Field / concrete work / domain link
-Contribute / repository guidance and optional link back
-JMY                                     GitHub repository
-```
+| Role | Desktop size / line height | Mobile size / line height |
+| --- | --- | --- |
+| JMY display | 76px / 1 | 40px / 1 |
+| Directory title | 24px / 1.3 | 22px / 1.3 |
+| Member name | 28px / 1.2 | 25px / 1.2 |
+| Introduction | 16px / 1.65 | 15px / 1.6 |
+| Biography | 16px / 1.65 | 16px / 1.65 |
+| Research area | 13px / 1.6 | 13px / 1.6 |
+| Domain and index | 12px / 1.6 | 12px / 1.6 |
 
-## Brief review and restraint
+Paper `#FAFAF7`; primary ink `#16181D`; secondary ink `#505660`; academic blue
+`#1F3A8A`; rules `#D6D7D1`. Use an 8px spacing rhythm, 48px main column gap,
+24px entry padding and 12–16px within entries. Maintain readable body measures
+around 60 characters. Names have restrained negative tracking; body copy does
+not. Quiet serif/sans contrast and purposeful spacing counter excessive dryness.
 
-Two columns keep the complete introductions readable. A newspaper-like rule
-grid, numbered members and oversized hero were rejected: membership is neither
-a ranking nor a sequence. The chain
-provides identity; quiet typography and flat illustration fields keep the
-actual people and links prominent. Names lead the entries; fields provide
-context and factual work replaces promotional or poetic copy. No stock portraits, invented biographies,
-card shadows, automatic motion, or JavaScript navigation are used.
+## Editorial and link contract
 
-## Interaction and access
+Preserve all five supplied entries in order, every original fact and all five
+exact tracked destinations. Do not infer affiliations, degrees, names,
+publications or photographs. Keep exactly one `utm_source=jmy-org` on each
+member destination and no additional tracking parameters. Native links open in
+the current tab. Existing `#members`, `#connect` and heading IDs remain valid.
 
-All destinations are native anchors in the current tab. Domains are the visible
-link text; accessible names identify the member and include that visible domain.
-The page language is English and the Korean secondary name is tagged separately.
-A skip link, semantic
-landmarks, ordered heading levels, generous link targets, visible keyboard
-focus and underlines support non-pointer use. Illustrations duplicate nearby
-text and are hidden from assistive technology. Nothing depends on animation,
-hover, color alone, JavaScript, or an external font service. Print styles retain
-the visible destination domains without appending duplicate tracked URLs.
-The production sharing image has its own text alternative.
+Permanent member addresses use `#juyoung-wang`, `#hankyeol-kyung`, `#kimmj8409`,
+`#jihun-ahn` and `#donghyun-lee`. Underlined names expose these shareable links;
+their accessible names explain that they link to the directory entry. Do not
+change an established fragment when a person's field or destination changes.
 
-## Evidence boundary
+## Discovery and sharing
 
-Content was checked against the supplied public sites on 2026-12-28:
+Retain the clear title `JMY Member Directory`, canonical root URL and subject-rich
+English metadata. The visible introduction names the directory's actual fields.
+Provide truthful JSON-LD `ItemList` with the five names and permanent entry URLs;
+do not invent an organization, credentials or a verified identity for LinkedIn.
+The 1200×630 OpenGraph/Twitter image uses the same paper, serif title and ruled
+index; include a matching English text alternative. Keep sitemap and robots
+pointing to the canonical root, without fragment duplicates.
 
-- <https://juyoungwang.pages.dev/>: public name Juyoung Wang; data science,
-  mathematical optimization, machine learning and operations research; Kurly
-  delivery territories and order batching; demand forecasting.
-- <https://keenranger.github.io/>: public names Hankyeol Kyung and 경한결; AI
-  services and device integration; SleepRoutine coach server, SleepHub voice
-  agents and Bluetooth lighting control.
-- <https://www.linkedin.com/in/kimmj8409>: owner-supplied profile URL. If LinkedIn
-  does not expose public content, retain only the URL identifier and profile
-  link; do not infer a biography, name, profession or employer.
-- <https://jihunahn.com/>: public name Jihun Ahn; DGIST postdoctoral researcher;
-  polymer simulation and machine learning for property prediction and inverse
-  design, including polymer representations.
-- <https://donghyunlee.me/>: public name Donghyun Lee; AI agents for scientific
-  discovery in materials science and chemistry; MOF-VERIFY and MIND workflows
-  involving literature evidence and computational hypothesis verification.
+Suggest, without editing personal sites, a JMY link beside existing personal
+links, pointing directly to the member's entry. JMY already supplies the onward
+tracked link to each personal site. In particular, the inspected Hankyeol
+homepage has no JMY backlink yet. Reciprocal descriptive text links provide a
+concrete route in both directions without analytics SDKs, widgets or accounts.
+Search ranking and referral growth are expected benefits, not measured results.
+The smallest useful check is whether a reader can find a relevant member and
+open their work from the links; existing destination-side aggregate reporting,
+if already available to an owner, may later show JMY referrals.
 
-Private conversations, private organization details and unverified impact
-numbers are outside the directory's content scope.
+## Access and verification
+
+Semantic landmarks and headings, a first-Tab skip link, visible 3px focus rings,
+underlines and minimum 44px link targets support keyboard and touch use. All
+content is present without JavaScript. JSON-LD is inert metadata, not executable
+code. No external font request, tracker, storage, new service or visitor data.
+
+Verify the original facts and exact destinations; all fragments and metadata;
+canonical, robots and sitemap; 320/390/1440 layouts and before/after captures;
+360×640 first-entry visibility; 200% zoom/reflow; keyboard order and activation;
+44px targets; WCAG AA text contrast; and axe results. Report live destination
+restrictions separately (LinkedIn returned HTTP 999 in the baseline check).
+Keep validation captures outside Git. Print retains names, facts and domains.
+
+## Why these proposals were selected
+
+- **Astra:** adopt the scholarly register, serif names, hairline separation and
+  equal dignity for sparse entries. Its 80px title and large introductory band
+  would delay the list, so use a short introduction instead.
+- **Fable 5.2:** adopt The Index's four/eight-column composition, 01–05 rhythm,
+  serif/sans/mono hierarchy, paper/ink/blue palette, typographic share image and
+  ItemList. Keep original biographies and existing destination labels intact.
+- **Neon:** adopt the compact mobile header, stacked entries and 44px targets.
+  Do not add its optional filter or custom font service: five native entries
+  are already easy to scan and should have no runtime dependency.
+
+The strongest objection is an overly dry academic appearance. Distinct serif
+names, warm paper and comfortable reading space give the people presence
+without manufacturing institutional prestige. Success is a clearer path from
+names and fields to real work, not a claim of academic membership or impact.
+
+## Evidence and release boundary
+
+The factual baseline remains the supplied public content from
+`juyoungwang.pages.dev`, `keenranger.github.io`, `jihunahn.com` and
+`donghyunlee.me`, plus the owner-supplied `linkedin.com/in/kimmj8409` identifier.
+Existing Jihun/DGIST and Juyoung/Kurly statements are preserved supplied facts;
+no new credentials are asserted. Astra and Neon were read from the saved oracle
+outputs; Fable's completed retry and synthesis were relayed by the coordinator.
+
+This document is the first standalone signed commit. Implementation follows
+in a separate commit. The authorized endpoint is a reviewable local candidate;
+no push, PR publication, merge or deployment. Pages currently serves `main` at
+`/` with no TEST deployment (`TEST N/A`). Later publishing must retain local
+review, ordinary PR, PR-head review/checks and separately authorized release.
