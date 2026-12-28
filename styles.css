@@ -38,6 +38,7 @@ h1 { font-size: clamp(32px, 3.7vw, 46px); line-height: 1.2; letter-spacing: -.04
 .device { background: #dceee9; }
 .profile { background: #eee5f5; }
 .polymer { background: #f2e8d8; }
+.science { background: #deedf4; }
 .member-content { display: flex; flex-direction: column; align-items: flex-start; padding: 25px 25px 22px; }
 .field { font-size: 12px; font-weight: 650; color: var(--muted); margin-top: 9px; }
 h3 { font-size: 27px; letter-spacing: -.035em; font-weight: 750; line-height: 1.25; }

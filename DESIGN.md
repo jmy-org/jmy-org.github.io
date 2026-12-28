@@ -20,7 +20,8 @@ Repeated slogans, invitation copy and duplicate destination labels are removed.
 An editorial index with a large blue chain drawn between the introduction and
 the member list. The chain is the single expressive gesture: independent loops
 remain distinct while sharing a connection. Member illustrations describe
-logistics networks, device signals, a public profile and polymer structures. They
+logistics networks, device signals, a public profile, polymer structures and
+scientific hypothesis verification. They
 are original SVG line drawings, not portraits or claims about unverified work.
 
 - Paper: `#f5f7fc`, a cool reading surface.
@@ -30,6 +31,7 @@ are original SVG line drawings, not portraits or claims about unverified work.
 - Sea glass: `#dceee9`, for the device drawing.
 - Lilac: `#eee5f5`, for the profile drawing.
 - Sand: `#f2e8d8`, for the polymer drawing.
+- Ice: `#deedf4`, for the scientific workflow drawing.
 - Muted ink: `#536079`, for secondary copy.
 
 Type uses the operating system's sans-serif, with Apple SD Gothic Neo and
@@ -42,7 +44,9 @@ a minimum 44px height. Names retain their published spelling. English text wraps
 at normal word boundaries, with overflow protection for long destination URLs.
 
 The page is left-aligned, within 1240px, with 48px desktop outer space. Two
-equal columns expose four members without implying rank or chronology. At
+equal columns present five members without implying rank or chronology. The
+fifth entry occupies the left column of the final row at the same width as
+every other entry; there is no placeholder or oversized featured member. At
 760px and below the directory becomes a single column, with a compact drawing
 beside each introduction. At 420px and below the illustration column narrows
 further; there is no horizontal carousel.
@@ -58,13 +62,15 @@ Network drawing + public name           Device drawing + public name
 Field / concrete work / domain link     Field / concrete work / domain link
 Profile drawing + supplied identifier   Polymer drawing + public name
 LinkedIn / profile link                 Field / concrete work / domain link
+Scientific workflow + public name
+Field / concrete work / domain link
 Contribute / repository guidance and optional link back
 JMY                                     GitHub repository
 ```
 
 ## Brief review and restraint
 
-Two columns keep four complete introductions readable. A newspaper-like rule
+Two columns keep the complete introductions readable. A newspaper-like rule
 grid, numbered members and oversized hero were rejected: membership is neither
 a ranking nor a sequence. The chain
 provides identity; quiet typography and flat illustration fields keep the
@@ -101,6 +107,9 @@ Content was checked against the supplied public sites on 2026-12-28:
 - <https://jihunahn.com/>: public name Jihun Ahn; DGIST postdoctoral researcher;
   polymer simulation and machine learning for property prediction and inverse
   design, including polymer representations.
+- <https://donghyunlee.me/>: public name Donghyun Lee; AI agents for scientific
+  discovery in materials science and chemistry; MOF-VERIFY and MIND workflows
+  involving literature evidence and computational hypothesis verification.
 
 Private conversations, private organization details and unverified impact
 numbers are outside the directory's content scope.

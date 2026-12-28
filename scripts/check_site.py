@@ -13,6 +13,7 @@ EXPECTED_MEMBERS = {
     "hankyeol": "https://keenranger.github.io/",
     "kimmj8409": "https://www.linkedin.com/in/kimmj8409",
     "jihun": "https://jihunahn.com/",
+    "donghyun": "https://donghyunlee.me/",
 }
 
 
@@ -82,7 +83,7 @@ def check():
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">II", png[16:24]) == (1200, 630), "Sharing image must be 1200x630"
     assert (ROOT / ".nojekyll").exists()
-    print("PASS: four native member links, UTM scope, labels, assets, metadata and sitemap")
+    print("PASS: five native member links, UTM scope, labels, assets, metadata and sitemap")
 
 
 if __name__ == "__main__":
