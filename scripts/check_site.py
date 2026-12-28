@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
+import json
 import struct
 import xml.etree.ElementTree as ET
 
@@ -15,15 +16,35 @@ EXPECTED_MEMBERS = {
     "jihun": "https://jihunahn.com/",
     "donghyun": "https://donghyunlee.me/",
 }
+EXPECTED_ENTRIES = {
+    "juyoung-wang": "Juyoung Wang",
+    "hankyeol-kyung": "Hankyeol Kyung",
+    "kimmj8409": "kimmj8409",
+    "jihun-ahn": "Jihun Ahn",
+    "donghyun-lee": "Donghyun Lee",
+}
 
 
 class Document(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.elements = []
+        self.scripts = []
+        self.in_script = False
 
     def handle_starttag(self, tag, attrs):
         self.elements.append((tag, dict(attrs)))
+        if tag == "script":
+            self.in_script = True
+            self.scripts.append("")
+
+    def handle_data(self, data):
+        if self.in_script:
+            self.scripts[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_script = False
 
 
 def check():
@@ -34,9 +55,27 @@ def check():
     assert len(ids) == len(set(ids)), "Duplicate IDs"
     assert any(tag == "html" and attrs.get("lang") == "en" for tag, attrs in elements)
     assert sum(tag == "h1" for tag, _ in elements) == 1, "One page heading is required"
-    assert not any(tag == "script" for tag, _ in elements), "The directory needs no scripts"
+    scripts = [attrs for tag, attrs in elements if tag == "script"]
+    assert scripts == [{"type": "application/ld+json"}], "Only inert JSON-LD is allowed"
+    structured = json.loads(document.scripts[0])
+    assert structured == {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "JMY Member Directory",
+        "url": CANONICAL,
+        "numberOfItems": len(EXPECTED_ENTRIES),
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "name": name, "url": CANONICAL + "#" + fragment}
+            for position, (fragment, name) in enumerate(EXPECTED_ENTRIES.items(), 1)
+        ],
+    }, "Structured data must match the five public entries without invented credentials"
+    entries = [attrs.get("id") for tag, attrs in elements if tag == "article" and attrs.get("class") == "member"]
+    assert entries == list(EXPECTED_ENTRIES), "Keep permanent member fragments and supplied order"
+    permalinks = [attrs.get("href") for tag, attrs in elements if tag == "a" and attrs.get("class") == "permalink"]
+    assert permalinks == ["#" + fragment for fragment in EXPECTED_ENTRIES], "Expose each permanent link"
     members = {}
     for tag, attrs in elements:
+        assert not any(key.startswith("on") for key in attrs), "No executable event handlers"
         for reference in attrs.get("aria-labelledby", "").split():
             assert reference in ids, f"Missing accessible label: {reference}"
         if tag == "img":
@@ -83,7 +122,7 @@ def check():
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">II", png[16:24]) == (1200, 630), "Sharing image must be 1200x630"
     assert (ROOT / ".nojekyll").exists()
-    print("PASS: five native member links, UTM scope, labels, assets, metadata and sitemap")
+    print("PASS: five native member links, permanent fragments, JSON-LD, UTM scope, labels, assets, metadata and sitemap")
 
 
 if __name__ == "__main__":
